@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pipeline · Outreach Pipeline</title>
+<meta name="description" content="A lightweight CRM for personalized outreach. Claude drafts the message; you review, edit and track every contact through your pipeline." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 21l6-6 4 4 6-8' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body class="booting">
+  <header class="topbar">
+    <a class="brand" href="/" title="Outreach Pipeline home">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M8 21l6-6 4 4 6-8" /></svg>
+      </div>
+      <div>
+        <div class="brand-name">Outreach Pipeline</div>
+        <div class="brand-sub">Claude drafts it. You review, edit and track it.</div>
+      </div>
+    </a>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search names, emails, companies…" autocomplete="off" />
+      <kbd>/</kbd>
+    </div>
+
+    <div class="top-actions">
+      <span class="live" id="liveStatus" title="The board refreshes every few seconds to pick up anything Claude adds">
+        <span class="live-dot"></span><span id="liveText">Live</span>
+      </span>
+      <button class="btn btn-ghost" id="connectBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+        Connect Claude
+      </button>
+      <button class="btn btn-primary" id="addContactBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add contact
+      </button>
+      <div class="user-menu" id="userMenu"></div>
+    </div>
+  </header>
+
+  <div class="verify-banner" id="verifyBanner" role="status" hidden></div>
+
+  <section class="page-head" id="pageHead"></section>
+
+  <section class="stats" id="stats" aria-label="Pipeline summary"></section>
+
+  <div class="toolbar" id="toolbar"></div>
+
+  <main class="board-wrap">
+    <div class="board" id="board"></div>
+  </main>
+
+  <!-- Contact detail drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Contact details"></aside>
+
+  <!-- Modal (add contact / connect Claude) -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" id="modal"></div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

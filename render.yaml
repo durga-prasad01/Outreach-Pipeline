@@ -1,0 +1,24 @@
+# Render Blueprint. A persistent disk needs a paid instance (Starter or above);
+# without one, every account and contact is wiped on each deploy/restart.
+services:
+  - type: web
+    name: outreach-pipeline
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/data.sqlite3
+      # Optional, for real email (otherwise sends are simulated):
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
